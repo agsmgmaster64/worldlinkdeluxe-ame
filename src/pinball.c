@@ -522,8 +522,18 @@ static const u32 sBallPokeballGfx[] = INCGFX_U32("graphics/pinball/ball_pokeball
 static const u16 sBallPokeballPalette[] = INCGFX_U16("graphics/pinball/ball_pokeball.png", ".gbapal");
 static const u32 sFlipperGfx[] = INCGFX_U32("graphics/pinball/flipper.png", ".4bpp.smol");
 static const u16 sFlipperPalette[] = INCGFX_U16("graphics/pinball/flipper.png", ".gbapal");
-static const u8 sFlipperLeftMinigameCollisionMasks[][0x200] = { INCGFX_U8("graphics/pinball/flipper_left_masks_minigame.png", ".1bpp"), };
-static const u8 sFlipperRightMinigameCollisionMasks[][0x200] = { INCGFX_U8("graphics/pinball/flipper_right_masks_minigame.png", ".1bpp"), };
+static const u8 sFlipperLeftMinigameCollisionMasks[][0x80] =
+{
+    INCGFX_U8("graphics/pinball/flipper_left_masks_raised.png", ".1bpp"),
+    INCGFX_U8("graphics/pinball/flipper_left_masks_moving.png", ".1bpp"),
+    INCGFX_U8("graphics/pinball/flipper_left_masks_lowered.png", ".1bpp"),
+};
+static const u8 sFlipperRightMinigameCollisionMasks[][0x80] =
+{
+    INCGFX_U8("graphics/pinball/flipper_right_masks_raised.png", ".1bpp"),
+    INCGFX_U8("graphics/pinball/flipper_right_masks_moving.png", ".1bpp"),
+    INCGFX_U8("graphics/pinball/flipper_right_masks_lowered.png", ".1bpp"),
+};
 static const u32 sTimerDigitsGfx[] = INCGFX_U32("graphics/pinball/timer_digits.png", ".4bpp.smol");
 static const u16 sTimerDigitsPalette[] = INCGFX_U16("graphics/pinball/timer_digits.png", ".gbapal");
 
