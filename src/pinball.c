@@ -3087,6 +3087,13 @@ static bool32 HandleFlippers(struct Ball *ball, u16 *outYForce, u8 *outCollision
 static void UpdateFlipperState(struct Flipper *flipper)
 {
     int stateDelta;
+    bool32 raiseLeft = FALSE;
+    bool32 raiseRight = FALSE;
+
+    if (flipper->type == FLIPPER_LEFT || !PINBALL_FLIPPER_INDIVIDUAL_BUTTONS)
+        raiseLeft = TRUE;
+    if (flipper->type == FLIPPER_RIGHT || !PINBALL_FLIPPER_INDIVIDUAL_BUTTONS)
+        raiseRight = TRUE;
 
     flipper->prevState = flipper->state;
 	
@@ -3099,7 +3106,8 @@ static void UpdateFlipperState(struct Flipper *flipper)
         PlaySE(SE_VEND); // Play sound effect
     }
 	
-    if (!sPinballGame->flippersDisabled && (gMain.heldKeys & (A_BUTTON | B_BUTTON)))
+    if (!sPinballGame->flippersDisabled
+     && ((raiseRight && JOY_HELD(A_BUTTON)) || (raiseLeft && JOY_HELD(B_BUTTON))))
     {
         if (flipper->state == 0x0FFF)
             stateDelta = 0;
